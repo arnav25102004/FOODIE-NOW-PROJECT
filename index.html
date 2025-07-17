@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FoodieNow - Online Food Delivery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>FoodieNow</h1>
+    <div class="menu-icon" onclick="toggleMenu()">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <nav id="navLinks">
+      <a href="#">Home</a>
+      <a href="#">Restaurants</a>
+      <a href="#">Offers</a>
+      <a href="#">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Delicious meals delivered to your door</h2>
+      <p>Order from the best local restaurants near you</p>
+      <button>Find Restaurants</button>
+    </section>
+
+    <section class="categories">
+      <h2>Explore by Cuisine</h2>
+      <div class="category-grid">
+        <article>
+          <div class="img-wrapper">
+            <img src="C:\Users\91639\Desktop\fsd\images\pizza.avif" alt="Pizza" />
+          </div>
+          <h3>Pizza</h3>
+        </article>
+        <article>
+          <div class="img-wrapper">
+            <img src="C:\Users\91639\Desktop\fsd\images\delicious-biryani-feast-stockcake.jpg" alt="Biryani" />
+          </div>
+          <h3>Biryani</h3>
+        </article>
+        <article>
+          <div class="img-wrapper">
+            <img src="C:\Users\91639\Desktop\fsd\images\momo.jpg" alt="Chinese" />
+          </div>
+          <h3>Chinese</h3>
+        </article>
+        <article>
+          <div class="img-wrapper">
+            <img src="C:\Users\91639\Desktop\fsd\images\cheesecake.avif" alt="Desserts" />
+          </div>
+          <h3>Desserts</h3>
+        </article>
+        <article>
+          <div class="img-wrapper">
+            <img src="C:\Users\91639\Desktop\fsd\images\dosa.jpeg" alt="Dosa" />
+          </div>
+          <h3>Dosa</h3>
+        </article>
+        <article>
+          <div class="img-wrapper">
+            <img src="C:\Users\91639\Desktop\fsd\images\chaap.avif" alt="Chaap" />
+          </div>
+          <h3>Chaap</h3>
+        </article>
+      </div>
+    </section>
+
+    <section class="featured">
+      <h2>Featured Restaurants</h2>
+      <div class="restaurant-grid">
+        <article>
+          <div class="img-wrapper">
+            <img src="C:\Users\91639\Desktop\fsd\images\rameshwaram.avif" alt="Restaurant A" />
+          </div>
+          <h3>Rameshwaram cafe</h3>
+          <p>⭐⭐⭐⭐☆ (120)</p>
+        </article>
+        <article>
+          <div class="img-wrapper">
+            <img src="C:\Users\91639\Desktop\fsd\images\truffles.avif" alt="Restaurant B" />
+          </div>
+          <h3>Truffles cafe</h3>
+          <p>⭐⭐⭐⭐⭐ (200)</p>
+        </article>
+        <article>
+          <div class="img-wrapper">
+            <img src="C:\Users\91639\Desktop\fsd\\images\kapoors.jpeg" alt="Restaurant C" />
+          </div>
+          <h3>Kapoors cafe</h3>
+          <p>⭐⭐⭐⭐☆ (95)</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 FoodieNow. All rights reserved.</p>
+    <nav>
+      <a href="#">Privacy</a> |
+      <a href="#">Terms</a> |
+      <a href="#">Contact</a>
+    </nav>
+    <p>ARNAV NARULA</p>
+    <p>28-JUNE-2025</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      var nav = document.getElementById('navLinks');
+      if (nav.style.display === "flex") {
+        nav.style.display = "none";
+      } else {
+        nav.style.display = "flex";
+      }
+    }
+  </script>
+</body>
+</html>

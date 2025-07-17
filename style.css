@@ -1,0 +1,156 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+header, footer {
+  background: #ff4d4d;
+  color: white;
+  padding: 1em;
+}
+
+header nav, footer nav {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+header nav a, footer nav a {
+  color: white;
+  margin-right: 1em;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+header nav a:hover, footer nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  padding: 1em;
+}
+
+.hero {
+  text-align: center;
+  padding: 2em 1em;
+  background: #ffe6e6;
+}
+
+.hero button {
+  margin-top: 1em;
+  padding: 0.5em 1.5em;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.categories, .featured {
+  margin-top: 2em;
+}
+
+.category-grid, .restaurant-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  margin-top: 1em;
+}
+
+.category-grid article,
+.restaurant-grid article {
+  flex: 1 1 calc(20% - 1em);
+  background: #f4f4f4;
+  padding: 0.8em;
+  text-align: center;
+  border-radius: 8px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.img-wrapper {
+  width: 100%;
+  height: 100px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .category-grid article, .restaurant-grid article {
+    flex: 1 1 calc(50% - 1em);
+  }
+}
+
+footer {
+  text-align: center;
+  margin-top: 2em;
+}
+
+
+.menu-icon {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.menu-icon div {
+  width: 25px;
+  height: 3px;
+  background: white;
+  margin: 4px 0;
+}
+
+
+.menu-icon {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.menu-icon div {
+  width: 25px;
+  height: 3px;
+  background: white;
+  margin: 4px 0;
+}
+
+
+@media (max-width: 600px) {
+  header {
+    position: relative;
+  }
+
+  header nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    right: 0;
+    top: 60px;
+    background: #ff4d4d;
+    width: 160px;
+    padding: 1em;
+    border-radius: 0 0 8px 8px;
+  }
+
+  header nav a {
+    margin: 0.5em 0;
+  }
+
+  .menu-icon {
+    display: flex;
+  }
+}
+

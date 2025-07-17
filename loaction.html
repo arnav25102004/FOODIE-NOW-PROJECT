@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Location</title>
+</head>
+<body>
+  <button id="get_location">Get My Location</button>
+  <p id="output"></p>
+
+  <script>
+    var getLoc = document.getElementById("get_location");
+    var output = document.getElementById("output");
+
+    getLoc.addEventListener("click", () => {
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            let latitude = pos.coords.latitude;
+            let longitude = pos.coords.longitude;
+            output.textContent = "Latitude: " + latitude + 
+                                 ", Longitude: " + longitude;
+          },
+          (error) => {
+            output.textContent = "Location access denied. Error code: " + error.code;
+          }
+        );
+      } else {
+        output.textContent = "Geolocation is not supported by your browser.";
+      }
+    });
+  </script>
+</body>
+</html>
