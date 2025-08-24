@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<title>Users - FoodieNow</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<header>
+		<h1>FoodieNow</h1>
+		<nav>
+			<a href="index.html">Home</a>
+			<a href="register.html">Register</a>
+			<a href="users.html">Users</a>
+			<a href="order.html">Order</a>
+			<a href="about.html">About</a>
+		</nav>
+	</header>
+	<main>
+		<h2>Users</h2>
+		<table id="usersTable" border="1" cellspacing="0" cellpadding="8">
+			<thead>
+				<tr>
+					<th>ID</th>
+					<th>Photo</th>
+					<th>Name</th>
+					<th>Email</th>
+					<th>Phone</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+			<tbody></tbody>
+		</table>
+	</main>
+	<script type="module">
+		import { listUsers, deleteUser, updateUser } from './js/api.js';
+		const tbody = document.querySelector('#usersTable tbody');
+
+		function row(user) {
+			const tr = document.createElement('tr');
+			tr.innerHTML = `
+				<td>${user.id}</td>
+				<td>${user.profile_picture ? `<img src="http://localhost:3001${user.profile_picture}" width="40" height="40" style="object-fit:cover;border-radius:50%"/>` : ''}</td>
+				<td contenteditable data-field="name">${user.name}</td>
+				<td contenteditable data-field="email">${user.email}</td>
+				<td contenteditable data-field="phone">${user.phone}</td>
+				<td>
+					<button class="save">Save</button>
+					<button class="remove">Delete</button>
+				</td>
+			`;
+			tr.querySelector('.remove').addEventListener('click', async () => {
+				if (!confirm('Delete user?')) return;
+				await deleteUser(user.id);
+				tr.remove();
+			});
+			tr.querySelector('.save').addEventListener('click', async () => {
+				const formData = new FormData();
+				tr.querySelectorAll('[data-field]').forEach(cell => {
+					formData.append(cell.getAttribute('data-field'), cell.textContent.trim());
+				});
+				await updateUser(user.id, formData);
+				alert('Saved');
+			});
+			return tr;
+		}
+
+		async function load() {
+			const users = await listUsers();
+			tbody.innerHTML = '';
+			users.forEach(u => tbody.appendChild(row(u)));
+		}
+		load();
+	</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<title>Order - FoodieNow</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<header>
+		<h1>FoodieNow</h1>
+		<nav>
+			<a href="index.html">Home</a>
+			<a href="register.html">Register</a>
+			<a href="users.html">Users</a>
+			<a href="order.html">Order</a>
+			<a href="about.html">About</a>
+		</nav>
+	</header>
+	<main>
+		<h2>Create an Order</h2>
+		<form id="orderForm">
+			<label>Your Email <input name="userEmail" type="email" required /></label>
+			<label>Address <input name="address" required /></label>
+			<div id="items">
+				<div class="item">
+					<input placeholder="Item name" class="name" required />
+					<input placeholder="Qty" class="qty" type="number" min="1" value="1" required />
+					<input placeholder="Price" class="price" type="number" min="1" value="100" required />
+				</div>
+			</div>
+			<button type="button" id="addItem">Add Item</button>
+			<button type="submit">Place Order</button>
+		</form>
+		<p id="orderMsg"></p>
+	</main>
+	<script type="module">
+		import { placeOrder } from './js/api.js';
+		const form = document.getElementById('orderForm');
+		const msg = document.getElementById('orderMsg');
+		document.getElementById('addItem').addEventListener('click', () => {
+			const div = document.createElement('div');
+			div.className = 'item';
+			div.innerHTML = '<input placeholder="Item name" class="name" required /> <input placeholder="Qty" class="qty" type="number" min="1" value="1" required /> <input placeholder="Price" class="price" type="number" min="1" value="100" required />';
+			document.getElementById('items').appendChild(div);
+		});
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			const fd = new FormData(form);
+			const userEmail = fd.get('userEmail');
+			const address = fd.get('address');
+			const items = Array.from(document.querySelectorAll('#items .item')).map(row => ({
+				name: row.querySelector('.name').value,
+				qty: Number(row.querySelector('.qty').value),
+				price: Number(row.querySelector('.price').value)
+			}));
+			const total = items.reduce((s, i) => s + i.qty * i.price, 0);
+			msg.textContent = 'Placing order...';
+			try {
+				await placeOrder({ userEmail, items, total, address });
+				msg.textContent = 'Order placed! Check your email.';
+			} catch (err) {
+				msg.textContent = (err && err.error) ? err.error : 'Order failed';
+			}
+		});
+	</script>
+</body>
+</html>
